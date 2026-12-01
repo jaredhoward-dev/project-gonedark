@@ -594,7 +594,11 @@ pub(crate) fn title_ui(
                     });
                 });
                 let rect = card.response.rect;
-                let resp = ui.interact(rect, Id::unique("title.identity.card"), egui::Sense::click());
+                let resp = ui.interact(
+                    rect,
+                    Id::unique("title.identity.card"),
+                    egui::Sense::click(),
+                );
                 if resp.hovered() {
                     // The shell's active-state convention (mirrors `selectable_row`).
                     ui.painter().rect_stroke(
