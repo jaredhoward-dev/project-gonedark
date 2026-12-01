@@ -636,7 +636,7 @@ pub(crate) fn mission_select_ui(
         };
         let surface = ui.interact(
             screen,
-            ui.id().with("battlefield_surface"),
+            ui.scope_id().with("battlefield_surface"),
             egui::Sense::click_and_drag(),
         );
         if surface.dragged() {

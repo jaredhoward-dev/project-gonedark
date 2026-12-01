@@ -318,7 +318,7 @@ pub(crate) fn atlas_ui(
     // scroll (anywhere) zooms.
     let surface = ui.interact(
         screen,
-        ui.id().with("atlas_surface"),
+        ui.scope_id().with("atlas_surface"),
         egui::Sense::click_and_drag(),
     );
     if surface.dragged() {
@@ -344,7 +344,7 @@ pub(crate) fn atlas_ui(
     }
 
     // Banner, top-left — plus the interaction hint under it.
-    egui::Area::new(ui.id().with("atlas_banner"))
+    egui::Area::new(ui.scope_id().with("atlas_banner"))
         .fixed_pos(egui::pos2(40.0, 32.0))
         .show(ui.ctx(), |ui| {
             screen_banner(ui, "CONFLICT ATLAS", 150.0);
@@ -358,7 +358,7 @@ pub(crate) fn atlas_ui(
     // The selected conflict's card, bottom-left: identity, rollup, ENTER/BACK.
     if let Some(conflict) = campaign.conflicts().get(state.selected) {
         let rollup = campaign.conflict_progress(conflict.id);
-        egui::Area::new(ui.id().with("atlas_card"))
+        egui::Area::new(ui.scope_id().with("atlas_card"))
             .anchor(egui::Align2::LEFT_BOTTOM, egui::vec2(40.0, -96.0))
             .show(ui.ctx(), |ui| {
                 glass_card_frame().show(ui, |ui| {
@@ -396,7 +396,7 @@ pub(crate) fn atlas_ui(
     // The year scrubber, bottom-centre — hidden for a single-year atlas (nothing to scrub).
     let (lo, hi) = year_domain(campaign);
     if hi > lo {
-        egui::Area::new(ui.id().with("atlas_scrubber"))
+        egui::Area::new(ui.scope_id().with("atlas_scrubber"))
             .anchor(egui::Align2::CENTER_BOTTOM, egui::vec2(0.0, -28.0))
             .show(ui.ctx(), |ui| {
                 glass_card_frame().show(ui, |ui| {
