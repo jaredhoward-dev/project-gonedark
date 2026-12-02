@@ -318,7 +318,7 @@ pub(crate) fn over_backdrop_screen_at<T>(
         .frame(egui::Frame::NONE)
         .show(ui, |ui| {
             let h = ui.available_height();
-            let height_id = egui::Id::new(("over_backdrop.card_h", id_salt));
+            let height_id = egui::Id::unique(("over_backdrop.card_h", id_salt));
             let last_h: Option<f32> = ui.data(|d| d.get_temp(height_id));
             let top = over_backdrop_top(h, last_h);
             // Bound the card to the viewport and let its content scroll if it overflows — so a
@@ -444,7 +444,7 @@ pub(crate) fn selectable_row(
     enabled: bool,
     content: impl FnOnce(&mut egui::Ui),
 ) -> bool {
-    let id = ui.id().with(id_salt);
+    let id = ui.scope_id().with(id_salt);
     let inner = egui::Frame::default()
         .fill(PANEL)
         .stroke(egui::Stroke::new(1.0, RIM))

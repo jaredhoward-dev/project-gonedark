@@ -530,7 +530,7 @@ pub(crate) fn title_ui(
     let ctx = ui.ctx().clone();
 
     // ---- Brand, top-left -------------------------------------------------------------------------
-    Area::new(Id::new("title.brand"))
+    Area::new(Id::unique("title.brand"))
         .anchor(Align2::LEFT_TOP, egui::vec2(40.0, 44.0))
         .show(&ctx, |ui| {
             ui.label(
@@ -552,7 +552,7 @@ pub(crate) fn title_ui(
         });
 
     // ---- Identity card + utility chips, top-right -------------------------------------------------
-    Area::new(Id::new("title.identity"))
+    Area::new(Id::unique("title.identity"))
         .anchor(Align2::RIGHT_TOP, egui::vec2(-32.0, 32.0))
         .show(&ctx, |ui| {
             // Uniform chip width (fits "FIELD MANUAL", the longest); the identity card above spans
@@ -594,7 +594,11 @@ pub(crate) fn title_ui(
                     });
                 });
                 let rect = card.response.rect;
-                let resp = ui.interact(rect, Id::new("title.identity.card"), egui::Sense::click());
+                let resp = ui.interact(
+                    rect,
+                    Id::unique("title.identity.card"),
+                    egui::Sense::click(),
+                );
                 if resp.hovered() {
                     // The shell's active-state convention (mirrors `selectable_row`).
                     ui.painter().rect_stroke(
@@ -629,7 +633,7 @@ pub(crate) fn title_ui(
     // Anchored bottom-left, under the brand: the classic left-anchored action column every RTS/FPS
     // hub trains players on. The corners then balance — brand/deploy on the left rail, identity/
     // next-operation on the right — instead of a floating box in the bottom-centre dead space.
-    Area::new(Id::new("title.deploy"))
+    Area::new(Id::unique("title.deploy"))
         .anchor(Align2::LEFT_BOTTOM, egui::vec2(40.0, -44.0))
         .show(&ctx, |ui| {
             use egui::Button;
@@ -705,7 +709,7 @@ pub(crate) fn title_ui(
     // OpenBriefing). Derived from persisted clears by the pure `next_operation` seam; absent only
     // for an empty campaign.
     if let Some(op) = next {
-        Area::new(Id::new("title.continue"))
+        Area::new(Id::unique("title.continue"))
             .anchor(Align2::RIGHT_BOTTOM, egui::vec2(-32.0, -56.0))
             .show(&ctx, |ui| {
                 glass_card_frame().show(ui, |ui| {
@@ -737,7 +741,7 @@ pub(crate) fn title_ui(
     }
 
     // ---- Build stamp, bottom-right (the quiet line under the next-operation card) -----------------
-    Area::new(Id::new("title.stamp"))
+    Area::new(Id::unique("title.stamp"))
         .anchor(Align2::RIGHT_BOTTOM, egui::vec2(-32.0, -24.0))
         .show(&ctx, |ui| {
             ui.label(RichText::new(stamp).color(MUTED).size(TYPE_CAPTION));
