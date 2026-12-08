@@ -36,6 +36,11 @@ updates:
       - dependency-name: "naga"
         update-types: ["version-update:semver-major"]
     groups:
+      # egui, egui-wgpu and egui-winit exchange types, so a half bump puts two egui
+      # versions in the tree and fails to compile. No update-types filter: their 0.x minors
+      # are breaking and must still arrive as one PR.
+      egui:
+        patterns: ["egui", "egui-*"]
       # The wgpu + naga render stack versions in lockstep — group so a bump can't ship half.
       wgpu:
         patterns: ["wgpu", "wgpu-*", "naga", "naga-*"]
