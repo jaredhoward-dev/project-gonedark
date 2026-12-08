@@ -2755,3 +2755,18 @@ fn queue_army_policy_randomizes_only_ranked() {
         );
     }
 }
+
+// ---- Fonts -----------------------------------------------------------------------------------
+
+/// egui's bundled fonts are an opt-in feature; the shell installs none of its own, so losing
+/// the feature turns every label into a box without failing the build.
+#[test]
+fn egui_ships_a_font_for_every_family_the_shell_uses() {
+    let fonts = egui::FontDefinitions::default();
+    for family in [egui::FontFamily::Proportional, egui::FontFamily::Monospace] {
+        assert!(
+            fonts.families.get(&family).is_some_and(|f| !f.is_empty()),
+            "no font for {family:?}"
+        );
+    }
+}
